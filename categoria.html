@@ -12,7 +12,11 @@
   <meta property="og:description" content="Confira vestidos, blusas, conjuntos e calças selecionados pela Floratta Store.">
   <meta property="og:url" content="https://nuvemgo.github.io/Loja-Floratta-Store/categoria.html">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://nuvemgo.github.io/Loja-Floratta-Store/assets/logo.png">
+  <meta property="og:image" content="https://nuvemgo.github.io/Loja-Floratta-Store/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo da Floratta Store">
+  <meta name="twitter:image" content="https://nuvemgo.github.io/Loja-Floratta-Store/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ClothingStore","name":"Floratta Store","url":"https://nuvemgo.github.io/Loja-Floratta-Store/","logo":"https://nuvemgo.github.io/Loja-Floratta-Store/assets/logo.png","telephone":"+55 16 99620-1040","address":{"@type":"PostalAddress","streetAddress":"Rua Conde Afonso Celso, 877 - Boulevard","addressLocality":"Ribeirão Preto","addressRegion":"SP","postalCode":"14025-040","addressCountry":"BR"}}
@@ -80,8 +84,8 @@
     .catalog-heading p { margin: 0; color: var(--muted); font-size: 12px; }
     .catalog-note { max-width: 300px; color: var(--muted); font-size: 10px; line-height: 1.6; text-align: right; }
     /* Dimensoes dos cards: 4 colunas proporcionais no desktop, com altura uniforme. */
-    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(260px, 320px)); justify-content: space-between; gap: 18px; }
-    .product-card { min-width: 0; height: 100%; display: flex; flex-direction: column; transition: transform .25s ease; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: 18px; }
+    .product-card { width: 100%; max-width: 320px; min-width: 0; height: 100%; justify-self: center; display: flex; flex-direction: column; transition: transform .25s ease; }
     .product-card:hover { transform: translateY(-4px); }
     .product-photo { position: relative; overflow: hidden; background: #e1d8ce; }
     .product-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; cursor: zoom-in; transition: transform .45s; }
@@ -164,7 +168,7 @@
     .cart-total { display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 13px; }
     .cart-bottom .button { width: 100%; cursor: pointer; }
     .cart-note { margin: 12px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; text-align: center; }
-    @media (max-width: 1100px) {
+    @media (max-width: 1200px) {
       /* 2 cards proporcionais em tablets. */
       .product-grid { grid-template-columns: repeat(2, minmax(260px, 320px)); justify-content: space-evenly; }
     }
@@ -180,12 +184,13 @@
       .page-width, .category-hero-content, .footer-inner { width: calc(100% - 40px); }
       .category-hero { min-height: 245px; }
       .category-hero h1 { font-size: clamp(40px, 11vw, 60px); }
-      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+      .product-grid { grid-template-columns: 1fr; justify-content: stretch; gap: 24px 12px; }
+      .product-card { max-width: 100%; }
       .catalog-heading { align-items: flex-start; flex-direction: column; }
       .catalog-note { max-width: none; text-align: left; }
       .visit-strip { align-items: flex-start; flex-direction: column; padding: 20px; }
       .footer-main { grid-template-columns: 1fr; gap: 28px; padding: 36px 0 32px; }
-      .footer-bottom { align-items: flex-start; flex-direction: column; justify-content: center; padding: 18px 0; }
+      .footer-bottom { align-items: center; flex-direction: column; justify-content: center; gap: 12px; padding: 18px 0 22px; }
     }
     @media (max-width: 420px) {
       .announcement { font-size: 9px; letter-spacing: .08em; }
@@ -195,7 +200,6 @@
       .category-nav { justify-content: flex-start; }
       .category-chip { padding: 9px 11px; font-size: 9px; }
       /* Cards em 1 coluna no mobile. */
-      .product-grid { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
