@@ -214,9 +214,9 @@
     .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: 18px; }
     .product-card { width: 100%; max-width: 320px; min-width: 0; height: 100%; justify-self: center; display: flex; flex-direction: column; transition: transform .25s ease; }
     .product-card:hover { transform: translateY(-4px); }
-    .product-photo { position: relative; overflow: hidden; background: #e1d8ce; }
-    /* Imagens quadradas dos cards para manter proporcao equilibrada. */
-    .product-photo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; cursor: zoom-in; transition: transform .45s; }
+    .product-photo { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #e1d8ce; }
+    /* Mantem a caixa quadrada e enquadra a foto sem deformar sua proporcao natural. */
+    .product-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; transition: transform .45s; }
     .product-card:hover .product-photo img { transform: scale(1.035); }
     .product-tag { position: absolute; top: 12px; left: 12px; padding: 7px 9px; color: var(--ink); background: var(--white); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
     .add-button {
@@ -649,7 +649,7 @@
       productGrid.innerHTML = products.filter(product => product.featured).map(product => `
         <article class="product-card reveal-item">
           <div class="product-photo">
-            <img src="${product.image}" alt="${product.name}" width="700" height="933" loading="lazy" decoding="async" data-zoom="${product.image}" data-name="${product.name}">
+            <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async" data-zoom="${product.image}" data-name="${product.name}">
             <span class="product-tag">${product.tag}</span>
             <button class="add-button" data-add="${product.id}" aria-label="Adicionar ${product.name} à sacola">Adicionar à sacola</button>
           </div>
