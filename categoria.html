@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5f0">
+  <meta name="description" content="Explore as peças da Floratta Store. Moda feminina com atendimento especial em Ribeirão Preto e envio para todo o Brasil.">
+  <title>Categoria | Floratta Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #302b28;
+      --muted: #817a73;
+      --paper: #f8f5f0;
+      --white: #fffefa;
+      --rose: #a75f58;
+      --rose-dark: #854943;
+      --line: #e8e1d8;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--paper);
+      scroll-behavior: smooth;
+    }
+    * { box-sizing: border-box; }
+    body { min-width: 320px; margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    img { display: block; max-width: 100%; }
+    .announcement { display: grid; min-height: 34px; place-items: center; padding: 7px 16px; color: #fff; background: var(--rose-dark); font-size: 11px; letter-spacing: .11em; text-align: center; text-transform: uppercase; }
+    .site-header { position: relative; z-index: 4; background: var(--paper); }
+    .header-main { display: grid; width: min(1280px, calc(100% - 64px)); min-height: 92px; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; margin: auto; }
+    .header-side { display: flex; align-items: center; gap: 22px; }
+    .header-side:last-child { justify-content: flex-end; }
+    .brand { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+    .brand-logo { display: block; width: 76px; height: 76px; object-fit: contain; }
+    .header-link, .cart-toggle, .menu-toggle { border: 0; padding: 8px 0; color: var(--ink); background: transparent; cursor: pointer; font-size: 11px; letter-spacing: .04em; }
+    .header-link:hover, .nav-link:hover { color: var(--rose); }
+    .cart-toggle { display: inline-flex; align-items: center; gap: 8px; }
+    .cart-count { display: inline-grid; min-width: 21px; height: 21px; place-items: center; border-radius: 50%; color: #fff; background: var(--rose); font-size: 10px; }
+    .menu-toggle { display: none; }
+    .nav-wrap { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .main-nav { display: flex; width: min(1280px, calc(100% - 64px)); min-height: 45px; justify-content: center; align-items: center; gap: clamp(18px, 3vw, 42px); margin: auto; }
+    .nav-link { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; transition: color .2s; }
+    .page-width { width: min(1180px, calc(100% - 64px)); margin: auto; }
+    .breadcrumbs { padding: 22px 0 16px; color: var(--muted); font-size: 11px; }
+    .breadcrumbs a:hover { color: var(--rose); }
+    .category-hero { position: relative; min-height: 285px; display: flex; align-items: center; overflow: hidden; background: #d6c6b7; }
+    .category-hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
+    .category-hero::after { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(33, 28, 25, .6), rgba(33, 28, 25, .15)); content: ""; }
+    .category-hero-content { position: relative; z-index: 1; width: min(1180px, calc(100% - 64px)); margin: auto; padding: 42px 0; color: white; animation: hero-content-enter .8s cubic-bezier(.2, .7, .2, 1) both; }
+    @keyframes hero-content-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal-item { transition: opacity .65s ease, transform .65s cubic-bezier(.2, .7, .2, 1); }
+    .motion-ready .reveal-item:not(.is-visible) { opacity: 0; transform: translateY(22px); }
+    .reveal-item.is-visible { opacity: 1; transform: translateY(0); }
+    .eyebrow { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+    .category-hero h1 { margin: 13px 0 10px; font: 500 clamp(42px, 6vw, 66px)/1.08 var(--serif); }
+    .category-hero p { max-width: 500px; margin: 0; font-size: 13px; line-height: 1.8; }
+    .category-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 28px 0 6px; }
+    .category-chip { padding: 10px 16px; border: 1px solid var(--line); color: var(--muted); background: transparent; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; transition: .2s; }
+    .category-chip:hover, .category-chip.active { border-color: var(--rose); color: white; background: var(--rose); }
+    .catalog { padding: 48px 0 82px; }
+    .catalog-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 24px; }
+    .catalog-heading h2 { margin: 0 0 6px; font: 500 clamp(28px, 4vw, 38px)/1.15 var(--serif); }
+    .catalog-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+    .catalog-note { max-width: 300px; color: var(--muted); font-size: 10px; line-height: 1.6; text-align: right; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .product-card { min-width: 0; transition: transform .25s ease; }
+    .product-card:hover { transform: translateY(-4px); }
+    .product-photo { position: relative; overflow: hidden; background: #e1d8ce; }
+    .product-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .45s; }
+    .product-card:hover .product-photo img { transform: scale(1.035); }
+    .product-tag { position: absolute; top: 12px; left: 12px; padding: 7px 9px; color: var(--ink); background: var(--white); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+    .add-button { position: absolute; right: 12px; bottom: 12px; left: 12px; min-height: 40px; border: 0; color: var(--ink); background: rgba(255, 254, 250, .96); font-size: 10px; letter-spacing: .09em; text-transform: uppercase; cursor: pointer; transition: color .2s, background .2s; }
+    .add-button:hover { color: #fff; background: var(--rose); }
+    .product-info { padding: 13px 2px 0; }
+    .product-name { min-height: 35px; margin: 0; font-size: 12px; font-weight: 500; letter-spacing: .03em; }
+    .product-price { margin: 8px 0 0; color: var(--rose-dark); font-size: 13px; font-weight: 600; }
+    .visit-strip { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 21px 24px; background: #eee7df; }
+    .visit-strip p { margin: 0; color: #625a54; font-size: 12px; line-height: 1.7; }
+    .button { min-height: 42px; display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; border: 1px solid var(--rose); padding: 0 18px; color: white; background: var(--rose); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; transition: background .2s, transform .2s; }
+    .button:hover { background: var(--rose-dark); }
+    footer { margin-top: 58px; border-top: 3px solid #e85c7b; color: #f6f0eb; background: #302b28; }
+    .footer-inner { display: flex; width: min(1180px, calc(100% - 64px)); min-height: 110px; justify-content: space-between; align-items: center; gap: 20px; margin: auto; }
+    .footer-brand { justify-content: flex-start; }
+    .footer-logo { width: 88px; height: 88px; object-fit: contain; }
+    .footer-details { color: #d6cbc4; font-size: 11px; line-height: 1.8; }
+    .footer-details a:hover { color: #f48aa0; }
+    .whatsapp-float { position: fixed; z-index: 5; right: 22px; bottom: 22px; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; color: white; background: #347b58; box-shadow: 0 7px 22px #0002; animation: whatsapp-pulse 2.8s ease-out infinite; transition: background .2s, transform .2s; }
+    @keyframes whatsapp-pulse {
+      0%, 100% { box-shadow: 0 7px 22px #0002, 0 0 0 0 rgba(52, 123, 88, .3); }
+      55% { box-shadow: 0 7px 22px #0002, 0 0 0 9px rgba(52, 123, 88, 0); }
+    }
+    .whatsapp-float:hover { transform: translateY(-3px); background: #286746; }
+    .whatsapp-float:focus-visible { outline: 3px solid #f4c2c9; outline-offset: 3px; }
+    .whatsapp-icon { width: 30px; height: 30px; fill: currentColor; }
+    .cart-backdrop { position: fixed; z-index: 8; inset: 0; visibility: hidden; background: #211b19a6; opacity: 0; transition: .25s; }
+    .cart-backdrop.open { visibility: visible; opacity: 1; }
+    .cart-drawer { position: fixed; z-index: 9; top: 0; right: 0; width: min(430px, 100%); height: 100dvh; display: flex; flex-direction: column; padding: 24px; background: var(--white); transform: translateX(100%); transition: transform .25s ease; }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-heading { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .cart-heading h2 { margin: 0; font: 500 26px var(--serif); }
+    .icon-button { width: 38px; height: 38px; border: 0; background: transparent; font-size: 24px; cursor: pointer; }
+    .cart-items { flex: 1; overflow: auto; }
+    .cart-empty { margin: 36px 0; color: var(--muted); font-size: 13px; text-align: center; }
+    .cart-row { display: grid; grid-template-columns: 65px 1fr auto; gap: 13px; padding: 17px 0; border-bottom: 1px solid var(--line); }
+    .cart-row img { width: 65px; height: 84px; object-fit: cover; }
+    .cart-row strong { display: block; margin: 3px 0 7px; font-size: 11px; font-weight: 500; }
+    .cart-row span { color: var(--rose-dark); font-size: 12px; }
+    .quantity { display: flex; align-items: center; gap: 9px; margin-top: 11px; }
+    .quantity button { width: 25px; height: 25px; border: 1px solid var(--line); background: transparent; cursor: pointer; }
+    .remove-button { align-self: start; border: 0; color: var(--muted); background: none; cursor: pointer; font-size: 18px; }
+    .cart-bottom { padding-top: 18px; border-top: 1px solid var(--line); }
+    .cart-total { display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 13px; }
+    .cart-bottom .button { width: 100%; cursor: pointer; }
+    .cart-note { margin: 12px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; text-align: center; }
+    @media (max-width: 760px) {
+      .header-main { width: calc(100% - 36px); min-height: 72px; }
+      .brand-logo { width: 62px; height: 62px; }
+      .header-side:first-child .header-link, .header-side:last-child .header-link { display: none; }
+      .menu-toggle { display: block; font-size: 20px; }
+      .nav-wrap { display: none; position: absolute; top: 100%; right: 0; left: 0; background: var(--paper); box-shadow: 0 12px 18px #0000000c; }
+      .nav-wrap.open { display: block; }
+      .main-nav { display: grid; width: 100%; justify-content: stretch; gap: 0; padding: 8px 22px 16px; }
+      .nav-link { padding: 13px 0; border-bottom: 1px solid var(--line); }
+      .page-width, .category-hero-content, .footer-inner { width: calc(100% - 40px); }
+      .category-hero { min-height: 245px; }
+      .category-hero h1 { font-size: clamp(40px, 11vw, 60px); }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+      .catalog-heading { align-items: flex-start; flex-direction: column; }
+      .catalog-note { max-width: none; text-align: left; }
+      .visit-strip { align-items: flex-start; flex-direction: column; padding: 20px; }
+      .footer-inner { min-height: 0; align-items: flex-start; flex-direction: column; padding: 24px 0; }
+    }
+    @media (max-width: 420px) {
+      .announcement { font-size: 9px; letter-spacing: .08em; }
+      .brand-logo { width: 54px; height: 54px; }
+      .cart-toggle { gap: 5px; font-size: 10px; }
+      .cart-count { min-width: 19px; height: 19px; }
+      .category-nav { justify-content: flex-start; }
+      .category-chip { padding: 9px 11px; font-size: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .category-hero-content, .whatsapp-float { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Moda para se sentir linda em todos os momentos · Enviamos para todo o Brasil</div>
+  <header class="site-header">
+    <div class="header-main">
+      <div class="header-side">
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+        <a class="header-link" href="index.html#contato">FALE CONOSCO</a>
+      </div>
+      <a class="brand" href="index.html" aria-label="Floratta Store, início">
+        <img class="brand-logo" src="assets/logo.png" alt="Floratta Store">
+      </a>
+      <div class="header-side">
+        <a class="header-link" href="https://wa.me/5516996201040" target="_blank" rel="noreferrer">WHATSAPP</a>
+        <button class="cart-toggle" id="openCart" aria-label="Abrir sacola">SACOLA <span class="cart-count" id="cartCount">0</span></button>
+      </div>
+    </div>
+    <div class="nav-wrap" id="navWrap">
+      <nav class="main-nav" aria-label="Categorias">
+        <a class="nav-link" href="categoria.html?categoria=vestidos">Vestidos</a>
+        <a class="nav-link" href="categoria.html?categoria=blusas">Blusas</a>
+        <a class="nav-link" href="categoria.html?categoria=conjuntos">Conjuntos</a>
+        <a class="nav-link" href="categoria.html?categoria=calcas">Calças</a>
+        <a class="nav-link" href="categoria.html?categoria=novidades">Novidades</a>
+        <a class="nav-link" href="index.html#contato">Nossa loja</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-width breadcrumbs"><a href="index.html">Início</a> &nbsp; / &nbsp; <span id="breadcrumbCategory">Categoria</span></div>
+    <section class="category-hero">
+      <img class="category-hero-image" id="categoryImage" src="" alt="">
+      <div class="category-hero-content">
+        <span class="eyebrow">Descubra a seleção Floratta</span>
+        <h1 id="categoryTitle">Categoria</h1>
+        <p id="categoryDescription"></p>
+      </div>
+    </section>
+    <nav class="page-width category-nav" aria-label="Explore outras categorias">
+      <a class="category-chip" data-category="novidades" href="categoria.html?categoria=novidades">Novidades</a>
+      <a class="category-chip" data-category="vestidos" href="categoria.html?categoria=vestidos">Vestidos</a>
+      <a class="category-chip" data-category="blusas" href="categoria.html?categoria=blusas">Blusas</a>
+      <a class="category-chip" data-category="conjuntos" href="categoria.html?categoria=conjuntos">Conjuntos</a>
+      <a class="category-chip" data-category="calcas" href="categoria.html?categoria=calcas">Calças</a>
+    </nav>
+    <section class="page-width catalog">
+      <div class="catalog-heading">
+        <div>
+          <h2 id="catalogTitle">Peças selecionadas</h2>
+          <p id="productCount"></p>
+        </div>
+        <p class="catalog-note">Catálogo e preços demonstrativos. Confirme disponibilidade e valores com a loja pelo WhatsApp.</p>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    </section>
+    <section class="page-width visit-strip">
+      <p>Precisa de ajuda para escolher? Nossa equipe está pronta para atender você.<br><strong>Enviamos para todo o Brasil e entregamos em Ribeirão Preto.</strong></p>
+      <a class="button" href="https://wa.me/5516996201040" target="_blank" rel="noreferrer">Fale com a Floratta</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <a class="brand footer-brand" href="index.html" aria-label="Floratta Store, início"><img class="footer-logo" src="assets/logo.png" alt="Floratta Store"></a>
+      <div class="footer-details">
+        <a href="https://www.google.com/maps/search/?api=1&query=Rua+Conde+Afonso+Celso+877+Ribeir%C3%A3o+Preto+SP" target="_blank" rel="noreferrer">Rua Conde Afonso Celso, 877 - Boulevard, Ribeirão Preto</a><br>
+        Seg. a sex.: 9h às 18h30 · Sábado: 9h às 13h30
+      </div>
+      <div class="footer-details"><a href="tel:+5516996201040">(16) 99620-1040</a><br>© <span id="year"></span> Floratta Store</div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/5516996201040?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Floratta%20Store%20e%20gostaria%20de%20atendimento." target="_blank" rel="noreferrer" aria-label="Fale com a Floratta pelo WhatsApp">
+    <svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.064 2.875 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.174-1.413-.075-.124-.273-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982 1-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.89 6.994c-.003 5.45-4.437 9.884-9.884 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.143 1.588 5.946L.057 24l6.304-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.478-8.413z"/>
+    </svg>
+  </a>
+
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Sacola de compras" aria-hidden="true">
+    <div class="cart-heading"><h2>Sua sacola</h2><button class="icon-button" id="closeCart" aria-label="Fechar sacola">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-bottom">
+      <div class="cart-total"><span>Subtotal demonstrativo</span><strong id="cartTotal">R$ 0,00</strong></div>
+      <button class="button" id="checkoutButton">Continuar pelo WhatsApp</button>
+      <p class="cart-note">Confirme disponibilidade, preço e entrega com a loja pelo WhatsApp.</p>
+    </div>
+  </aside>
+
+  <script src="products.js"></script>
+  <script>
+    const whatsappNumber = "5516996201040";
+    const categories = window.florattaCategories;
+    const products = window.florattaProducts;
+    const categoryKey = new URLSearchParams(window.location.search).get("categoria");
+    const category = categories[categoryKey];
+    const categoryProducts = categoryKey === "novidades"
+      ? products.filter(product => product.featured)
+      : products.filter(product => product.category === categoryKey);
+    const productGrid = document.getElementById("productGrid");
+    const cartItems = document.getElementById("cartItems");
+    const cartCount = document.getElementById("cartCount");
+    const cartTotal = document.getElementById("cartTotal");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const cartBackdrop = document.getElementById("cartBackdrop");
+    let cart = [];
+
+    function formatPrice(price) {
+      return price.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    if (category) {
+      document.title = `${category.title} | Floratta Store`;
+      document.getElementById("breadcrumbCategory").textContent = category.title;
+      document.getElementById("categoryTitle").textContent = category.title;
+      document.getElementById("catalogTitle").textContent = `${category.title} Floratta`;
+      document.getElementById("categoryDescription").textContent = category.description;
+      const categoryImage = document.getElementById("categoryImage");
+      categoryImage.src = category.image;
+      categoryImage.alt = `Seleção Floratta: ${category.title}`;
+      document.getElementById("productCount").textContent = `${categoryProducts.length} peças selecionadas`;
+      document.querySelector(`[data-category="${categoryKey}"]`).classList.add("active");
+      productGrid.innerHTML = categoryProducts.map(product => `
+        <article class="product-card reveal-item">
+          <div class="product-photo">
+            <img src="${product.image}" alt="${product.name}" loading="lazy">
+            <span class="product-tag">${product.tag}</span>
+            <button class="add-button" data-add="${product.id}" aria-label="Adicionar ${product.name} à sacola">Adicionar à sacola</button>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">${product.name}</h3>
+            <p class="product-price">${formatPrice(product.price)}</p>
+          </div>
+        </article>`).join("");
+    } else {
+      document.getElementById("categoryTitle").textContent = "Categoria não encontrada";
+      document.getElementById("categoryDescription").textContent = "Escolha uma categoria para ver as peças da Floratta.";
+      document.getElementById("catalogTitle").textContent = "Explore nossas categorias";
+      document.querySelector(".category-hero").style.display = "none";
+      document.querySelector(".breadcrumbs").textContent = "Categoria não encontrada";
+      productGrid.innerHTML = "";
+      document.getElementById("productCount").textContent = "";
+    }
+
+    try {
+      const savedCart = JSON.parse(localStorage.getItem("floratta-cart") || "[]");
+      if (Array.isArray(savedCart)) cart = savedCart.filter(item =>
+        item && products.some(product => product.id === item.id) &&
+        Number.isInteger(item.quantity) && item.quantity > 0
+      );
+    } catch (error) {
+      console.warn("Não foi possível recuperar a sacola salva.", error);
+    }
+
+    function renderCart() {
+      const quantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const total = cart.reduce((sum, item) => {
+        const product = products.find(entry => entry.id === item.id);
+        return sum + (product ? product.price * item.quantity : 0);
+      }, 0);
+      cartCount.textContent = quantity;
+      cartTotal.textContent = formatPrice(total);
+      if (!cart.length) {
+        cartItems.innerHTML = '<p class="cart-empty">Sua sacola está vazia.<br>Que tal encontrar um novo favorito?</p>';
+        return;
+      }
+      cartItems.innerHTML = cart.map(item => {
+        const product = products.find(entry => entry.id === item.id);
+        return `<div class="cart-row">
+          <img src="${product.image}" alt="">
+          <div>
+            <strong>${product.name}</strong>
+            <span>${formatPrice(product.price)}</span>
+            <div class="quantity" aria-label="Quantidade">
+              <button data-quantity="${product.id}" data-change="-1" aria-label="Diminuir quantidade">−</button>
+              <span>${item.quantity}</span>
+              <button data-quantity="${product.id}" data-change="1" aria-label="Aumentar quantidade">+</button>
+            </div>
+          </div>
+          <button class="remove-button" data-remove="${product.id}" aria-label="Remover ${product.name}">×</button>
+        </div>`;
+      }).join("");
+    }
+
+    function updateCart() {
+      try {
+        localStorage.setItem("floratta-cart", JSON.stringify(cart));
+      } catch (error) {
+        console.warn("Não foi possível salvar a sacola neste navegador.", error);
+      }
+      renderCart();
+    }
+
+    function setCartOpen(open) {
+      cartDrawer.classList.toggle("open", open);
+      cartBackdrop.classList.toggle("open", open);
+      cartDrawer.setAttribute("aria-hidden", String(!open));
+      document.body.style.overflow = open ? "hidden" : "";
+      if (open) document.getElementById("closeCart").focus();
+    }
+
+    productGrid.addEventListener("click", event => {
+      const button = event.target.closest("[data-add]");
+      if (!button) return;
+      const existing = cart.find(item => item.id === button.dataset.add);
+      if (existing) existing.quantity += 1;
+      else cart.push({ id: button.dataset.add, quantity: 1 });
+      updateCart();
+      setCartOpen(true);
+    });
+
+    cartItems.addEventListener("click", event => {
+      const quantityButton = event.target.closest("[data-quantity]");
+      const removeButton = event.target.closest("[data-remove]");
+      if (quantityButton) {
+        const item = cart.find(entry => entry.id === quantityButton.dataset.quantity);
+        if (item) item.quantity += Number(quantityButton.dataset.change);
+        cart = cart.filter(entry => entry.quantity > 0);
+        updateCart();
+      }
+      if (removeButton) {
+        cart = cart.filter(entry => entry.id !== removeButton.dataset.remove);
+        updateCart();
+      }
+    });
+
+    document.getElementById("openCart").addEventListener("click", () => setCartOpen(true));
+    document.getElementById("closeCart").addEventListener("click", () => setCartOpen(false));
+    cartBackdrop.addEventListener("click", () => setCartOpen(false));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") setCartOpen(false);
+    });
+    document.getElementById("checkoutButton").addEventListener("click", () => {
+      if (!cart.length) {
+        setCartOpen(false);
+        return;
+      }
+      const lines = cart.map(item => {
+        const product = products.find(entry => entry.id === item.id);
+        return `${item.quantity}x ${product.name} (${formatPrice(product.price)} cada)`;
+      });
+      const total = cart.reduce((sum, item) => sum + products.find(product => product.id === item.id).price * item.quantity, 0);
+      const message = `Oi, Floratta Store! Gostaria de consultar disponibilidade e valores para:\n${lines.join("\n")}\nSubtotal demonstrativo: ${formatPrice(total)}\n\nPode me ajudar?`;
+      window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    });
+    document.getElementById("menuToggle").addEventListener("click", event => {
+      const menu = document.getElementById("navWrap");
+      const open = menu.classList.toggle("open");
+      event.currentTarget.setAttribute("aria-expanded", String(open));
+      event.currentTarget.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+      event.currentTarget.textContent = open ? "×" : "☰";
+    });
+    document.querySelectorAll(".nav-link").forEach(link => link.addEventListener("click", () => {
+      document.getElementById("navWrap").classList.remove("open");
+      document.getElementById("menuToggle").setAttribute("aria-expanded", "false");
+      document.getElementById("menuToggle").setAttribute("aria-label", "Abrir menu");
+      document.getElementById("menuToggle").textContent = "☰";
+    }));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderCart();
+    setupRevealAnimations();
+
+    function setupRevealAnimations() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+      const selector = ".category-nav, .catalog-heading, .product-card, .visit-strip";
+      const elements = document.querySelectorAll(selector);
+      if (!elements.length) return;
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: .12, rootMargin: "0px 0px -24px 0px" });
+      document.body.classList.add("motion-ready");
+      elements.forEach(element => {
+        element.classList.add("reveal-item");
+        const siblings = Array.from(element.parentElement.children).filter(sibling => sibling.matches(selector));
+        element.style.transitionDelay = `${Math.min(siblings.indexOf(element), 3) * 70}ms`;
+        observer.observe(element);
+      });
+    }
+  </script>
+</body>
+</html>
