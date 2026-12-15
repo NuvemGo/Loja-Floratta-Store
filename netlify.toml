@@ -1,3 +1,6 @@
+# Objetivo: configura cabeçalhos HTTP de segurança e regras de publicação do Netlify.
+# [CRÍTICO - NÃO ALTERAR sem validar CSP/Tag Assistant]: CSP permite recursos necessários e framing do preview Google.
+# Redirects legais normalizam URLs; a última regra entrega status 404 na página amigável para caminhos desconhecidos.
 [[headers]]
 for = "/*"
   [headers.values]

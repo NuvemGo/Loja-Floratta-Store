@@ -1,12 +1,17 @@
+// Objetivo: apresentar e persistir as preferências de cookies em todas as páginas.
+// Integrações: localStorage, dataLayer/Consent Mode e registro do clique em links oficiais wa.me.
+// [CRÍTICO - NÃO ALTERAR]: mudanças podem habilitar tags sem consentimento ou interromper o contato/compra.
 (function () {
   const storageKey = "floratta-cookie-consent";
   const version = "1";
 
+  // Lê preferências já salvas; retorna o objeto ou null se não existir/estiver inválido.
   function getConsent() {
     try { return JSON.parse(localStorage.getItem(storageKey) || "null"); }
     catch (_) { return null; }
   }
 
+  // Envia ao dataLayer os estados permitidos pelo consentimento informado pelo visitante.
   function updateConsentMode(consent) {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
@@ -18,6 +23,7 @@
     });
   }
 
+  // Registra whatsapp_click ao clicar em link oficial; não bloqueia nem redireciona a navegação.
   function trackWhatsAppClick() {
     document.addEventListener("click", function (event) {
       const link = event.target.closest('a[href^="https://wa.me/"]');
@@ -32,6 +38,7 @@
     });
   }
 
+  // Normaliza preferências, registra versão/data e atualiza Consent Mode mesmo se storage não estiver disponível.
   function saveConsent(preferences) {
     const consent = {
       essential: true,
@@ -44,6 +51,7 @@
     updateConsentMode(consent);
   }
 
+  // Cria banner/modal uma única vez, conecta ações e inicializa estado/eventos quando DOM estiver disponível.
   function createUI() {
     if (document.querySelector(".cookie-banner")) return;
     const existing = getConsent();
@@ -89,6 +97,7 @@
 
     document.body.append(banner, backdrop);
 
+    // Abre personalização, preenche estado salvo e posiciona o foco no primeiro controle editável.
     function openModal() {
       const consent = getConsent();
       document.getElementById("cookie-analytics").checked = consent ? consent.analytics : false;
@@ -97,6 +106,7 @@
       document.getElementById("cookie-analytics").focus();
     }
 
+    // Delegação de botões: mantém as escolhas equivalentes e salva somente categorias não essenciais selecionadas.
     document.addEventListener("click", function (event) {
       const action = event.target.closest("[data-cookie]");
       if (!action) return;
@@ -124,6 +134,7 @@
       }
     });
 
+    // Permite reabrir preferências por qualquer link/botão marcado no rodapé.
     document.querySelectorAll("[data-cookie-preferences]").forEach(link => {
       link.addEventListener("click", function (event) {
         event.preventDefault();
@@ -131,6 +142,7 @@
       });
     });
 
+    // Escape fecha o diálogo sem alterar a preferência persistida.
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && !backdrop.hidden) backdrop.hidden = true;
     });

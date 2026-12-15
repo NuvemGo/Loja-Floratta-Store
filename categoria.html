@@ -1,9 +1,16 @@
 <!doctype html>
+<!--
+  Arquivo: página única de catálogo; a rota categoria.html atende novidades, vestidos, blusas, conjuntos e calças
+  conforme o parâmetro ?categoria=. Markup da tela é estático e cards/dados vêm de products.js.
+  Integrações: carrinho local, WhatsApp, consentimento e metadados SEO atualizados para a categoria ativa.
+  Edição: dados e textos visíveis são editáveis; rotas, metadados, grade e handlers são áreas sensíveis.
+-->
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f5f0">
+  <!-- [CRÍTICO - NÃO ALTERAR sem atualizar SEO]: título/descrição/canonical e Open Graph são base da rota dinâmica. -->
   <meta name="description" content="Explore vestidos, blusas, conjuntos e calças da Floratta Store e confirme tamanhos e disponibilidade pelo WhatsApp.">
   <meta name="robots" content="index, follow">
   <title>Categoria | Floratta Store</title>
@@ -20,6 +27,7 @@
   <meta property="og:image:alt" content="Logo da Floratta Store">
   <meta name="twitter:image" content="https://nuvemgo.github.io/Loja-Floratta-Store/assets/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <!-- [CRÍTICO - NÃO ALTERAR sem validar Schema.org]: dados estruturados devem refletir conteúdo comercial real. -->
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ClothingStore","name":"Floratta Store","url":"https://nuvemgo.github.io/Loja-Floratta-Store/","logo":"https://nuvemgo.github.io/Loja-Floratta-Store/assets/logo.png","telephone":"+55 16 99620-1040","address":{"@type":"PostalAddress","streetAddress":"Rua Conde Afonso Celso, 877 - Boulevard","addressLocality":"Ribeirão Preto","addressRegion":"SP","postalCode":"14025-040","addressCountry":"BR"}}
   </script>
@@ -27,8 +35,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/cookie-consent.css">
+  <!-- CSS da tela de catálogo. Ajustes de tokens são locais; grade, proporção e media queries afetam todos os catálogos. -->
   <style>
     :root {
+      /* [EDITÁVEL]: cores e fontes usadas pelos componentes da página de categoria. */
       --ink: #302b28;
       --muted: #817a73;
       --paper: #f8f5f0;
@@ -66,6 +76,7 @@
     .page-width { width: min(1180px, calc(100% - 64px)); margin: auto; }
     .breadcrumbs { padding: 22px 0 16px; color: var(--muted); font-size: 11px; }
     .breadcrumbs a:hover { color: var(--rose); }
+    /* Banner da categoria recebe imagem, título e descrição do objeto florattaCategories. */
     .category-hero { position: relative; min-height: 285px; display: flex; align-items: center; overflow: hidden; background: #d6c6b7; }
     .category-hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
     .category-hero::after { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(33, 28, 25, .6), rgba(33, 28, 25, .15)); content: ""; }
@@ -85,7 +96,7 @@
     .catalog-heading h2 { margin: 0 0 6px; font: 500 clamp(28px, 4vw, 38px)/1.15 var(--serif); }
     .catalog-heading p { margin: 0; color: var(--muted); font-size: 12px; }
     .catalog-note { max-width: 300px; color: var(--muted); font-size: 10px; line-height: 1.6; text-align: right; }
-    /* Dimensoes dos cards: 4 colunas proporcionais no desktop, com altura uniforme. */
+    /* [ATENÇÃO - LAYOUT/CARD]: dimensões, recorte quadrado e breakpoints são compartilhados por todos os catálogos. */
     .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: 18px; }
     .product-card { width: 100%; max-width: 320px; min-width: 0; height: 100%; justify-self: center; display: flex; flex-direction: column; transition: transform .25s ease; }
     .product-card:hover { transform: translateY(-4px); }
@@ -109,6 +120,7 @@
     .visit-strip p { margin: 0; color: #625a54; font-size: 12px; line-height: 1.7; }
     .button { min-height: 42px; display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; border: 1px solid var(--rose); padding: 0 18px; color: white; background: var(--rose); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; transition: background .2s, transform .2s; }
     .button:hover { background: var(--rose-dark); }
+    /* Rodapé: preservar links legais, preferências e responsividade das informações de atendimento. */
     footer { margin-top: 58px; border-top: 3px solid #e85c7b; color: #f6f0eb; background: #302b28; }
     .footer-inner { width: min(1180px, calc(100% - 64px)); margin: auto; }
     .footer-main { display: grid; grid-template-columns: 1.35fr .8fr 1fr 1.15fr; gap: clamp(24px, 4vw, 58px); padding: 54px 0 46px; }
@@ -131,6 +143,8 @@
     .footer-bottom p { margin: 0; }
     .footer-legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 22px; color: #d6cbc4; font-size: 13px; }
     .footer-legal a:hover { color: #f48aa0; }
+    .footer-cookie-button { border: 0; padding: 0; color: #d6cbc4; background: transparent; cursor: pointer; font: inherit; }
+    .footer-cookie-button:hover { color: #f48aa0; }
     .footer-commercial { margin: 10px 0 0; padding-bottom: 18px; color: #bcaea4; font-size: 10px; line-height: 1.7; text-align: center; }
     .footer-details { color: #d6cbc4; font-size: 11px; line-height: 1.8; }
     .footer-details a:hover { color: #f48aa0; }
@@ -138,6 +152,7 @@
     .instagram-icon { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; vertical-align: middle; }
     .footer-credit { font-size: 12px; }
     .footer-credit a { color: #f4c2c9; font-weight: 600; }
+    /* [ATENÇÃO - LAYOUT]: overlay de zoom associado aos IDs usados pelo script de catálogo. */
     .product-zoom { position: fixed; z-index: 20; inset: 0; display: grid; visibility: hidden; place-items: center; padding: 28px; background: #211b19dd; opacity: 0; transition: .25s; }
     .product-zoom.open { visibility: visible; opacity: 1; }
     .product-zoom img { max-width: min(720px, 92vw); max-height: 88vh; object-fit: contain; background: white; box-shadow: 0 20px 50px #0005; }
@@ -171,6 +186,7 @@
     .cart-total { display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 13px; }
     .cart-bottom .button { width: 100%; cursor: pointer; }
     .cart-note { margin: 12px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; text-align: center; }
+    /* Breakpoints da grade: mantenha as regras de tablet e celular coordenadas com a largura do container. */
     @media (max-width: 1200px) {
       /* 2 cards proporcionais em tablets. */
       .product-grid { grid-template-columns: repeat(2, minmax(260px, 320px)); justify-content: space-evenly; }
@@ -193,7 +209,10 @@
       .catalog-note { max-width: none; text-align: left; }
       .visit-strip { align-items: flex-start; flex-direction: column; padding: 20px; }
       .footer-main { grid-template-columns: 1fr; gap: 28px; padding: 36px 0 32px; }
-      .footer-bottom { align-items: center; flex-direction: column; justify-content: center; gap: 12px; padding: 18px 0 22px; }
+      .footer-bottom { align-items: center; flex-direction: column; justify-content: center; gap: 14px; padding: 18px 0 22px; }
+      .footer-bottom > p:first-child { white-space: nowrap; }
+      .footer-legal { flex-wrap: nowrap; gap: clamp(5px, 2vw, 12px); font-size: clamp(8px, 2.6vw, 11px); white-space: nowrap; }
+      .footer-cookie-button { font-size: inherit; white-space: nowrap; }
     }
     @media (max-width: 420px) {
       .announcement { font-size: 9px; letter-spacing: .08em; }
@@ -238,6 +257,7 @@
     </div>
   </header>
 
+  <!-- Conteúdo estático da tela; título, banner e itens do catálogo são preenchidos pelo script conforme a query. -->
   <main>
     <div class="page-width breadcrumbs"><a href="index.html">Início</a> &nbsp; / &nbsp; <span id="breadcrumbCategory">Categoria</span></div>
     <section class="category-hero">
@@ -271,6 +291,7 @@
     </section>
   </main>
 
+  <!-- Rodapé comercial e legal da rota de catálogo; não remover atributos ligados a preferências de cookies. -->
   <footer>
     <div class="footer-inner">
       <div class="footer-main">
@@ -306,7 +327,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© <span id="year"></span> Floratta Store · Ribeirão Preto, SP</p>
+        <p>© <span id="year"></span> Floratta Store - Ribeirão Preto</p>
         <nav class="footer-legal" aria-label="Informações legais">
           <a href="https://nuvemgo.github.io/politica-de-privacidade/" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>
           <a href="https://nuvemgo.github.io/termos-de-uso/" target="_blank" rel="noopener noreferrer">Termos de Uso</a>
@@ -323,6 +344,7 @@
     </svg>
   </a>
 
+  <!-- Elementos de overlay: IDs são contratos com os handlers de zoom e carrinho abaixo. -->
   <div class="product-zoom" id="productZoom" role="dialog" aria-modal="true" aria-label="Imagem ampliada do produto" aria-hidden="true">
     <button class="product-zoom-close" id="closeProductZoom" type="button" aria-label="Fechar imagem ampliada">×</button>
     <img id="zoomedProductImage" src="" alt="">
@@ -338,9 +360,11 @@
     </div>
   </aside>
 
+  <!-- products.js precisa ser executado antes para expor categorias e itens ao catálogo. -->
   <script src="products.js"></script>
   <script src="assets/cookie-consent.js"></script>
   <script>
+    // [CRÍTICO - NÃO ALTERAR sem testar rotas/SEO/carrinho]: controlador do catálogo para a categoria da query string.
     const whatsappNumber = "5516996201040";
     const categories = window.florattaCategories;
     const products = window.florattaProducts;
@@ -357,10 +381,12 @@
     const cartBackdrop = document.getElementById("cartBackdrop");
     let cart = [];
 
+    // Recebe um número e retorna a representação monetária em pt-BR; não altera o estado.
     function formatPrice(price) {
       return price.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
     }
 
+    // Resolve o parâmetro categoria, atualiza os metadados da tela e cria os cards; categoria inválida mostra fallback.
     if (category) {
       document.title = `${category.title} Femininas | Floratta Store`.slice(0, 60);
       const pageUrl = `https://nuvemgo.github.io/Loja-Floratta-Store/categoria.html`;
@@ -407,6 +433,7 @@
       document.getElementById("productCount").textContent = "";
     }
 
+    // Recupera carrinho salvo e normaliza tamanhos ausentes; não remover o fallback para compatibilidade dos dados antigos.
     try {
       const savedCart = JSON.parse(localStorage.getItem("floratta-cart") || "[]");
       if (Array.isArray(savedCart)) cart = savedCart.filter(item =>
@@ -417,6 +444,7 @@
       console.warn("Não foi possível recuperar a sacola salva.", error);
     }
 
+    // Renderiza contagem, total e linhas do carrinho no DOM usando o estado cart.
     function renderCart() {
       const quantity = cart.reduce((sum, item) => sum + item.quantity, 0);
       const total = cart.reduce((sum, item) => {
@@ -448,6 +476,7 @@
       }).join("");
     }
 
+    // Persiste o carrinho e reflete a alteração na interface.
     function updateCart() {
       try {
         localStorage.setItem("floratta-cart", JSON.stringify(cart));
@@ -457,6 +486,7 @@
       renderCart();
     }
 
+    // Controla drawer, backdrop, aria-hidden, rolagem da página e foco inicial.
     function setCartOpen(open) {
       cartDrawer.classList.toggle("open", open);
       cartBackdrop.classList.toggle("open", open);
@@ -465,6 +495,7 @@
       if (open) document.getElementById("closeCart").focus();
     }
 
+    // Abre/fecha o zoom; ao abrir, define imagem/alt e transfere o foco para fechar.
     function setProductZoomOpen(open, image, name) {
       const zoom = document.getElementById("productZoom");
       const zoomImage = document.getElementById("zoomedProductImage");
@@ -478,6 +509,7 @@
       }
     }
 
+    // Delegação de eventos para ampliar a foto, selecionar tamanho e adicionar variante à sacola.
     productGrid.addEventListener("click", event => {
       const zoomImage = event.target.closest("[data-zoom]");
       if (zoomImage) {
@@ -502,6 +534,7 @@
       setCartOpen(true);
     });
 
+    // Ajusta ou remove a linha exata por produto e tamanho, preservando outras variantes no carrinho.
     cartItems.addEventListener("click", event => {
       const quantityButton = event.target.closest("[data-quantity]");
       const removeButton = event.target.closest("[data-remove]");
@@ -530,6 +563,7 @@
         setProductZoomOpen(false);
       }
     });
+    // [CRÍTICO - NÃO ALTERAR]: gera texto codificado e abre diretamente o WhatsApp oficial wa.me.
     document.getElementById("checkoutButton").addEventListener("click", () => {
       if (!cart.length) {
         setCartOpen(false);
@@ -543,6 +577,7 @@
       const message = `Oi, Floratta Store! Gostaria de consultar disponibilidade e valores para:\n\n${lines.join("\n")}\n\n*Subtotal demonstrativo: ${formatPrice(total)}*\n\nPode me ajudar?`;
       window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
     });
+    // Mantém a navegação móvel e seus atributos acessíveis sincronizados com o estado aberto/fechado.
     document.getElementById("menuToggle").addEventListener("click", event => {
       const menu = document.getElementById("navWrap");
       const open = menu.classList.toggle("open");
@@ -561,6 +596,7 @@
     renderCart();
     setupRevealAnimations();
 
+    // Adiciona animações de entrada usando IntersectionObserver; respeita prefers-reduced-motion.
     function setupRevealAnimations() {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
       const selector = ".category-nav, .catalog-heading, .product-card, .visit-strip";

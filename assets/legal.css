@@ -1,3 +1,6 @@
+/* Objetivo: estilos compartilhados das páginas legais e da tela 404.
+   [ATENÇÃO - LAYOUT]: alterações em dimensões, tipografia ou breakpoints afetam todas essas rotas.
+   [EDITÁVEL]: tokens visuais podem ser ajustados mantendo contraste e legibilidade. */
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; color: #302b28; background: #f8f5f0; font-family: "DM Sans", Arial, sans-serif; }
 a { color: inherit; }
@@ -6,6 +9,7 @@ a { color: inherit; }
 .header-inner .brand { display: inline-flex; justify-content: center; }
 .header-inner img { width: 76px; height: 76px; object-fit: contain; }
 .header-inner a.header-link { justify-self: end; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+/* Conteúdo legal e placeholders comerciais; manter largura de leitura confortável. */
 .legal-main { width: min(820px, calc(100% - 40px)); margin: auto; padding: 64px 0 82px; }
 .legal-main h1 { margin: 0 0 12px; font: 500 clamp(38px, 6vw, 58px)/1.1 Georgia, serif; }
 .legal-updated { color: #817a73; font-size: 12px; }
@@ -16,6 +20,7 @@ a { color: inherit; }
 .placeholder { border: 1px solid #d7b7b2; border-radius: 4px; padding: 1px 5px; color: #854943; background: #fff5f3; font-weight: 700; }
 .commercial { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; margin: 18px 0; }
 .commercial p { margin: 2px 0; }
+/* Rodapé comum: links legais, preferências e informações comerciais. */
 footer { border-top: 3px solid #e85c7b; color: #f6f0eb; background: #302b28; }
 .footer-inner { width: min(1180px, calc(100% - 40px)); margin: auto; padding: 34px 0 24px; }
 .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-bottom: 18px; font-size: 12px; }

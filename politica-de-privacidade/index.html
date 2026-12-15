@@ -1,8 +1,15 @@
 <!doctype html>
+<!--
+  Arquivo: página pública /politica-de-privacidade/.
+  Conteúdo: texto legal estático; placeholders identificam dados que a loja deve preencher e revisar.
+  Integrações: metadados SEO/Open Graph, estilos legais e banner de consentimento.
+  Edição: [CUIDADO: PODE AFETAR CONFORMIDADE/SEO]; confirme o texto legal e preserve canonical/robots/scripts.
+-->
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- [CRÍTICO - NÃO ALTERAR sem atualizar SEO]: metadados identificam a rota legal e a imagem de compartilhamento. -->
   <title>Política de Privacidade | Floratta Store</title>
   <meta name="description" content="Conheça como a Floratta Store trata dados pessoais, cookies e contatos realizados pelo WhatsApp, conforme a LGPD.">
   <meta name="robots" content="index, follow">
@@ -25,6 +32,7 @@
   <header class="site-header">
     <div class="header-inner"><a href="/" aria-label="Página inicial">←</a><a class="brand" href="/"><img src="/assets/logo.png" alt="Floratta Store"></a><a class="header-link" href="/#contato">Fale conosco</a></div>
   </header>
+  <!-- Texto legal estático. [EDITÁVEL COM REVISÃO]: completar os placeholders com dados verdadeiros antes da publicação. -->
   <main class="legal-main">
     <h1>Política de Privacidade</h1>
     <p class="legal-updated">Última atualização: 15 de dezembro de 2026.</p>
@@ -37,6 +45,7 @@
     <section><h2>Retenção e direitos</h2><p>Os dados são mantidos pelo período necessário às finalidades informadas, obrigações legais e prevenção de conflitos. O titular pode solicitar confirmação, acesso, correção, anonimização, portabilidade, oposição e exclusão, observadas as exceções legais, pelo canal indicado nesta página.</p></section>
     <section><h2>Contato</h2><p>Solicitações sobre privacidade podem ser enviadas para <strong>[PREENCHER_EMAIL_DE_CONTATO]</strong> ou pelo WhatsApp <strong>[PREENCHER_TELEFONE_WHATSAPP]</strong>. Endereço comercial: <strong>[PREENCHER_ENDERECO_OU_CIDADE_UF]</strong>.</p></section>
   </main>
+  <!-- Rodapé legal e de consentimento; atributos data-cookie-preferences são usados pelo script comum. -->
   <footer>
     <div class="footer-inner">
       <nav class="footer-links" aria-label="Links legais"><a href="/">Início</a><a href="/termos-de-uso/">Termos de Uso</a><button type="button" data-cookie-preferences>Preferências de Cookies</button></nav>
@@ -44,6 +53,7 @@
       <p class="footer-bottom">© <span id="year"></span> Floratta Store</p>
     </div>
   </footer>
+  <!-- [CRÍTICO - NÃO ALTERAR]: inicializa consentimento e preferências nesta rota. -->
   <script src="/assets/cookie-consent.js"></script>
   <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 </body>

@@ -1,3 +1,5 @@
+# Objetivo: regras de rastreamento para buscadores e AdsBot.
+# [CRÍTICO - NÃO ALTERAR sem validar SEO]: Allow libera o site; mantenha Sitemap alinhado ao domínio canônico.
 User-agent: *
 Allow: /
 

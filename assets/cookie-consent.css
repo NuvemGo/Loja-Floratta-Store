@@ -1,3 +1,6 @@
+/* Objetivo: apresentação do banner/modal de consentimento, carregados nas páginas públicas.
+   [ATENÇÃO - LAYOUT]: posições fixas e breakpoint mobile evitam cobrir a ação principal do site.
+   [EDITÁVEL]: cores e tipografia podem ser ajustadas; preservar z-index, estados hidden e foco legível. */
 .cookie-banner {
   position: fixed;
   z-index: 30;
@@ -28,6 +31,7 @@
 }
 .cookie-button.secondary { color: #854943; background: #fffefa; }
 .cookie-button.link { border: 0; padding: 10px 4px; color: #854943; background: transparent; text-decoration: underline; }
+/* Fundo e diálogo de personalização; a camada fica acima do banner para interação acessível. */
 .cookie-modal-backdrop {
   position: fixed;
   z-index: 31;
@@ -51,6 +55,7 @@
 .cookie-category { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; border-top: 1px solid #e8e1d8; padding: 14px 0; }
 .cookie-category p { grid-column: 1 / -1; margin: -6px 0 0; color: #817a73; font-size: 12px; }
 .cookie-modal-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+/* Mobile: reserva espaço inferior para não sobrepor o botão principal de contato/compra. */
 @media (max-width: 760px) {
   .cookie-banner { right: 12px; bottom: 82px; width: calc(100% - 24px); }
   .cookie-banner ~ * { }

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Objetivo: lista de rotas públicas indexáveis para mecanismos de busca. Atualizar URLs e lastmod após mudança real das páginas. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://[PREENCHER_DOMINIO_OFICIAL]/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://[PREENCHER_DOMINIO_OFICIAL]/categoria.html</loc><lastmod>2026-12-15</lastmod></url>

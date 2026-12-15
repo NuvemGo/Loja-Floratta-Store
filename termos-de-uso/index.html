@@ -1,8 +1,15 @@
 <!doctype html>
+<!--
+  Arquivo: página pública /termos-de-uso/.
+  Conteúdo: termos estáticos do catálogo, confirmação comercial e direitos do consumidor.
+  Integrações: metadados SEO/Open Graph, estilos legais e banner de consentimento.
+  Edição: [CUIDADO: PODE AFETAR CONFORMIDADE/SEO]; valide prazos/condições e mantenha metadados e scripts funcionais.
+-->
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- [CRÍTICO - NÃO ALTERAR sem atualizar SEO]: metadados desta página e seu canonical absoluto. -->
   <title>Termos de Uso | Floratta Store</title>
   <meta name="description" content="Leia os termos de uso do catálogo da Floratta Store, preços, estoque, entregas e política comercial.">
   <meta name="robots" content="index, follow">
@@ -23,6 +30,7 @@
 </head>
 <body>
   <header class="site-header"><div class="header-inner"><a href="/" aria-label="Página inicial">←</a><a class="brand" href="/"><img src="/assets/logo.png" alt="Floratta Store"></a><a class="header-link" href="/#contato">Fale conosco</a></div></header>
+  <!-- Termos em conteúdo estático; [EDITÁVEL COM REVISÃO] preencher placeholders comerciais e revisar conformidade. -->
   <main class="legal-main">
     <h1>Termos de Uso</h1>
     <p class="legal-updated">Última atualização: 15 de dezembro de 2026.</p>
@@ -33,6 +41,7 @@
     <section><h2>Limitação de responsabilidade</h2><p>A loja busca manter informações corretas e o site disponível, mas não garante ausência de falhas técnicas ou atualização instantânea de terceiros. Não se excluem direitos e responsabilidades previstos em lei.</p></section>
     <section><h2>Contato e foro</h2><p>Contato: <strong>[PREENCHER_EMAIL_DE_CONTATO]</strong> · <strong>[PREENCHER_TELEFONE_WHATSAPP]</strong>. Identificação: <strong>[PREENCHER_NOME_DA_LOJA]</strong>, <strong>[PREENCHER_CNPJ_OU_CPF]</strong>, <strong>[PREENCHER_ENDERECO_OU_CIDADE_UF]</strong>. Foro, ressalvadas as normas imperativas aplicáveis ao consumidor: <strong>[PREENCHER_ENDERECO_OU_CIDADE_UF]</strong>.</p></section>
   </main>
+  <!-- Rodapé de termos; manter data-cookie-preferences para reabrir a escolha de consentimento. -->
   <footer><div class="footer-inner"><nav class="footer-links" aria-label="Links legais"><a href="/">Início</a><a href="/politica-de-privacidade/">Política de Privacidade</a><button type="button" data-cookie-preferences>Preferências de Cookies</button></nav><div class="footer-commercial"><p>[PREENCHER_NOME_DA_LOJA] · [PREENCHER_CNPJ_OU_CPF]</p><p>[PREENCHER_ENDERECO_OU_CIDADE_UF] · [PREENCHER_EMAIL_DE_CONTATO] · [PREENCHER_TELEFONE_WHATSAPP]</p></div><p class="footer-bottom">© <span id="year"></span> Floratta Store</p></div></footer>
   <script src="/assets/cookie-consent.js"></script>
   <script>document.getElementById("year").textContent=new Date().getFullYear();</script>

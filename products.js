@@ -1,3 +1,8 @@
+// Objetivo: dados compartilhados do catálogo da home e de categoria.html.
+// Integração: publica florattaCategories e florattaProducts no escopo window, consumidos pelas duas páginas.
+// Edição: [EDITAR COM SEGURANÇA] títulos, descrições, preços, imagens, tags e featured; preservar IDs e chaves de categoria.
+
+// [EDITÁVEL]: textos e imagens do cabeçalho de cada categoria; as chaves correspondem ao parâmetro categoria da URL.
 window.florattaCategories = {
   novidades: {
     title: "Novidades",
@@ -26,6 +31,7 @@ window.florattaCategories = {
   }
 };
 
+// [EDITÁVEL]: catálogo demonstrativo. Os IDs relacionam o item ao carrinho; category deve existir em florattaCategories.
 window.florattaProducts = [
   { id: "vestido-midi", name: "Vestido Midi Floratta", description: "Modelagem midi elegante com caimento leve e confortável.", category: "vestidos", price: 189.90, image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80", tag: "Favorito", featured: true },
   { id: "vestido-longo", name: "Vestido Longo Elegance", description: "Visual sofisticado com tecido fluido e toque feminino.", category: "vestidos", price: 219.90, image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80", tag: "Novidade" },
