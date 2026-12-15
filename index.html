@@ -12,11 +12,13 @@
   <meta property="og:description" content="Moda feminina em Ribeirão Preto com novidades, vestidos, blusas e conjuntos selecionados com carinho.">
   <meta property="og:url" content="https://nuvemgo.github.io/Loja-Floratta-Store/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://nuvemgo.github.io/Loja-Floratta-Store/assets/og-image.png">
+  <meta property="og:image" content="https://nuvemgo.github.io/Loja-Floratta-Store/assets/og-image.jpg">
+  <meta property="og:image:secure_url" content="https://nuvemgo.github.io/Loja-Floratta-Store/assets/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Logo da Floratta Store">
-  <meta name="twitter:image" content="https://nuvemgo.github.io/Loja-Floratta-Store/assets/og-image.png">
+  <meta name="twitter:image" content="https://nuvemgo.github.io/Loja-Floratta-Store/assets/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ClothingStore","name":"Floratta Store","url":"https://nuvemgo.github.io/Loja-Floratta-Store/","logo":"https://nuvemgo.github.io/Loja-Floratta-Store/assets/logo.png","telephone":"+55 16 99620-1040","address":{"@type":"PostalAddress","streetAddress":"Rua Conde Afonso Celso, 877 - Boulevard","addressLocality":"Ribeirão Preto","addressRegion":"SP","postalCode":"14025-040","addressCountry":"BR"}}
@@ -213,7 +215,8 @@
     .product-card { width: 100%; max-width: 320px; min-width: 0; height: 100%; justify-self: center; display: flex; flex-direction: column; transition: transform .25s ease; }
     .product-card:hover { transform: translateY(-4px); }
     .product-photo { position: relative; overflow: hidden; background: #e1d8ce; }
-    .product-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; cursor: zoom-in; transition: transform .45s; }
+    /* Imagens quadradas dos cards para manter proporcao equilibrada. */
+    .product-photo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; cursor: zoom-in; transition: transform .45s; }
     .product-card:hover .product-photo img { transform: scale(1.035); }
     .product-tag { position: absolute; top: 12px; left: 12px; padding: 7px 9px; color: var(--ink); background: var(--white); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
     .add-button {
@@ -233,7 +236,7 @@
     }
     .add-button:hover { color: white; background: var(--rose); }
     /* Respiro da descricao: espaco interno definido e rodape do card alinhado na base. */
-    .product-info { min-height: 190px; display: flex; flex: 1; flex-direction: column; padding: 16px 20px 20px; }
+    .product-info { min-height: 150px; display: flex; flex: 1; flex-direction: column; padding: 16px 20px 20px; }
     .product-name { min-height: 38px; margin: 0; font-size: 14px; font-weight: 600; line-height: 1.35; letter-spacing: .01em; }
     .product-description { min-height: 34px; margin: 8px 0 10px; color: var(--muted); font-size: 11px; line-height: 1.55; }
     .product-sizes { display: flex; align-items: center; gap: 6px; margin-top: 0; }
