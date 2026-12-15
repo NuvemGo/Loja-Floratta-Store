@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; color: #302b28; background: #f8f5f0; font-family: "DM Sans", Arial, sans-serif; }
+a { color: inherit; }
+.site-header { border-bottom: 1px solid #e8e1d8; background: #fffefa; }
+.header-inner { width: min(1180px, calc(100% - 40px)); min-height: 92px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin: auto; }
+.header-inner .brand { display: inline-flex; justify-content: center; }
+.header-inner img { width: 76px; height: 76px; object-fit: contain; }
+.header-inner a.header-link { justify-self: end; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.legal-main { width: min(820px, calc(100% - 40px)); margin: auto; padding: 64px 0 82px; }
+.legal-main h1 { margin: 0 0 12px; font: 500 clamp(38px, 6vw, 58px)/1.1 Georgia, serif; }
+.legal-updated { color: #817a73; font-size: 12px; }
+.legal-main section { margin-top: 32px; }
+.legal-main h2 { margin: 0 0 10px; font: 600 24px/1.25 Georgia, serif; }
+.legal-main p, .legal-main li { color: #625a54; font-size: 15px; line-height: 1.75; }
+.legal-main ul { padding-left: 22px; }
+.placeholder { border: 1px solid #d7b7b2; border-radius: 4px; padding: 1px 5px; color: #854943; background: #fff5f3; font-weight: 700; }
+.commercial { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; margin: 18px 0; }
+.commercial p { margin: 2px 0; }
+footer { border-top: 3px solid #e85c7b; color: #f6f0eb; background: #302b28; }
+.footer-inner { width: min(1180px, calc(100% - 40px)); margin: auto; padding: 34px 0 24px; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-bottom: 18px; font-size: 12px; }
+.footer-links button { border: 0; padding: 0; color: #d6cbc4; background: transparent; cursor: pointer; font-size: 12px; }
+.footer-commercial { text-align: center; }
+.footer-commercial p { margin: 6px 0; color: #d6cbc4; font-size: 11px; line-height: 1.7; }
+.footer-bottom { margin-top: 18px; text-align: center; color: #bfb2aa; font-size: 11px; }
+.button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; border: 1px solid #854943; padding: 0 20px; color: #fff; background: #854943; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 760px) {
+  .header-inner { min-height: 72px; }
+  .header-inner img { width: 62px; height: 62px; }
+  .commercial { grid-template-columns: 1fr; }
+}
