@@ -77,8 +77,13 @@
     .add-button { position: absolute; right: 12px; bottom: 12px; left: 12px; min-height: 40px; border: 0; color: var(--ink); background: rgba(255, 254, 250, .96); font-size: 10px; letter-spacing: .09em; text-transform: uppercase; cursor: pointer; transition: color .2s, background .2s; }
     .add-button:hover { color: #fff; background: var(--rose); }
     .product-info { padding: 13px 2px 0; }
-    .product-name { min-height: 35px; margin: 0; font-size: 12px; font-weight: 500; letter-spacing: .03em; }
-    .product-price { margin: 8px 0 0; color: var(--rose-dark); font-size: 13px; font-weight: 600; }
+    .product-name { min-height: 38px; margin: 0; font-size: 14px; font-weight: 600; line-height: 1.35; letter-spacing: .01em; }
+    .product-description { min-height: 34px; margin: 7px 0 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .product-price { margin: 8px 0 0; color: var(--rose-dark); font-size: 15px; font-weight: 700; }
+    .product-sizes { display: flex; align-items: center; gap: 6px; margin-top: 11px; }
+    .product-sizes span { margin-right: 3px; color: var(--muted); font-size: 10px; text-transform: uppercase; }
+    .size-button { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 50%; background: var(--white); cursor: pointer; font-size: 10px; transition: .2s; }
+    .size-button:hover, .size-button.selected { border-color: var(--rose); color: white; background: var(--rose); }
     .visit-strip { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 21px 24px; background: #eee7df; }
     .visit-strip p { margin: 0; color: #625a54; font-size: 12px; line-height: 1.7; }
     .button { min-height: 42px; display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; border: 1px solid var(--rose); padding: 0 18px; color: white; background: var(--rose); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; transition: background .2s, transform .2s; }
@@ -113,6 +118,7 @@
     .cart-row { display: grid; grid-template-columns: 65px 1fr auto; gap: 13px; padding: 17px 0; border-bottom: 1px solid var(--line); }
     .cart-row img { width: 65px; height: 84px; object-fit: cover; }
     .cart-row strong { display: block; margin: 3px 0 7px; font-size: 11px; font-weight: 500; }
+    .cart-row small { display: block; margin: -3px 0 5px; color: var(--muted); font-size: 10px; }
     .cart-row span { color: var(--rose-dark); font-size: 12px; }
     .quantity { display: flex; align-items: center; gap: 9px; margin-top: 11px; }
     .quantity button { width: 25px; height: 25px; border: 1px solid var(--line); background: transparent; cursor: pointer; }
@@ -289,7 +295,15 @@
           </div>
           <div class="product-info">
             <h3 class="product-name">${product.name}</h3>
+            <p class="product-description">${product.description}</p>
             <p class="product-price">${formatPrice(product.price)}</p>
+            <div class="product-sizes" aria-label="Escolha o tamanho">
+              <span>Tamanho</span>
+              <button class="size-button" type="button" data-size="P" aria-label="Tamanho P">P</button>
+              <button class="size-button selected" type="button" data-size="M" aria-label="Tamanho M">M</button>
+              <button class="size-button" type="button" data-size="G" aria-label="Tamanho G">G</button>
+              <button class="size-button" type="button" data-size="GG" aria-label="Tamanho GG">GG</button>
+            </div>
           </div>
         </article>`).join("");
     } else {
@@ -307,7 +321,7 @@
       if (Array.isArray(savedCart)) cart = savedCart.filter(item =>
         item && products.some(product => product.id === item.id) &&
         Number.isInteger(item.quantity) && item.quantity > 0
-      );
+      ).map(item => ({ ...item, size: ["P", "M", "G", "GG"].includes(item.size) ? item.size : "M" }));
     } catch (error) {
       console.warn("Não foi possível recuperar a sacola salva.", error);
     }
@@ -330,14 +344,15 @@
           <img src="${product.image}" alt="">
           <div>
             <strong>${product.name}</strong>
+            <small>Tamanho ${item.size || "M"}</small>
             <span>${formatPrice(product.price)}</span>
             <div class="quantity" aria-label="Quantidade">
-              <button data-quantity="${product.id}" data-change="-1" aria-label="Diminuir quantidade">−</button>
+              <button data-quantity="${product.id}" data-size="${item.size || "M"}" data-change="-1" aria-label="Diminuir quantidade">−</button>
               <span>${item.quantity}</span>
-              <button data-quantity="${product.id}" data-change="1" aria-label="Aumentar quantidade">+</button>
+              <button data-quantity="${product.id}" data-size="${item.size || "M"}" data-change="1" aria-label="Aumentar quantidade">+</button>
             </div>
           </div>
-          <button class="remove-button" data-remove="${product.id}" aria-label="Remover ${product.name}">×</button>
+          <button class="remove-button" data-remove="${product.id}" data-size="${item.size || "M"}" aria-label="Remover ${product.name}">×</button>
         </div>`;
       }).join("");
     }
@@ -360,11 +375,20 @@
     }
 
     productGrid.addEventListener("click", event => {
+      const sizeButton = event.target.closest("[data-size]");
+      if (sizeButton) {
+        sizeButton.closest(".product-sizes").querySelectorAll(".size-button").forEach(button => button.classList.remove("selected"));
+        sizeButton.classList.add("selected");
+        return;
+      }
       const button = event.target.closest("[data-add]");
       if (!button) return;
-      const existing = cart.find(item => item.id === button.dataset.add);
+      const id = button.dataset.add;
+      const card = button.closest(".product-card");
+      const size = card.querySelector(".size-button.selected")?.dataset.size || "M";
+      const existing = cart.find(item => item.id === id && item.size === size);
       if (existing) existing.quantity += 1;
-      else cart.push({ id: button.dataset.add, quantity: 1 });
+      else cart.push({ id, size, quantity: 1 });
       updateCart();
       setCartOpen(true);
     });
@@ -373,13 +397,13 @@
       const quantityButton = event.target.closest("[data-quantity]");
       const removeButton = event.target.closest("[data-remove]");
       if (quantityButton) {
-        const item = cart.find(entry => entry.id === quantityButton.dataset.quantity);
+        const item = cart.find(entry => entry.id === quantityButton.dataset.quantity && entry.size === quantityButton.dataset.size);
         if (item) item.quantity += Number(quantityButton.dataset.change);
         cart = cart.filter(entry => entry.quantity > 0);
         updateCart();
       }
       if (removeButton) {
-        cart = cart.filter(entry => entry.id !== removeButton.dataset.remove);
+        cart = cart.filter(entry => !(entry.id === removeButton.dataset.remove && entry.size === removeButton.dataset.size));
         updateCart();
       }
     });
@@ -397,10 +421,10 @@
       }
       const lines = cart.map(item => {
         const product = products.find(entry => entry.id === item.id);
-        return `${item.quantity}x ${product.name} (${formatPrice(product.price)} cada)`;
+        return `${item.quantity}x ${product.name} - Tamanho ${item.size || "M"} (${formatPrice(product.price)} cada)`;
       });
       const total = cart.reduce((sum, item) => sum + products.find(product => product.id === item.id).price * item.quantity, 0);
-      const message = `Oi, Floratta Store! Gostaria de consultar disponibilidade e valores para:\n${lines.join("\n")}\nSubtotal demonstrativo: ${formatPrice(total)}\n\nPode me ajudar?`;
+      const message = `Oi, Floratta Store! Gostaria de consultar disponibilidade e valores para:\n\n${lines.join("\n")}\n\n*Subtotal demonstrativo: ${formatPrice(total)}*\n\nPode me ajudar?`;
       window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
     });
     document.getElementById("menuToggle").addEventListener("click", event => {
